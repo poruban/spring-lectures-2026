@@ -1,11 +1,10 @@
 package sk.tuke.gamestudio.game.mines.consoleui;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import sk.tuke.gamestudio.entity.Score;
 import sk.tuke.gamestudio.game.mines.core.FieldState;
 import sk.tuke.gamestudio.game.mines.core.MineField;
 import sk.tuke.gamestudio.service.ScoreService;
-import sk.tuke.gamestudio.service.ScoreServiceFile;
-//import sk.tuke.gamestudio.service.ScoreServiceJdbc;
 
 import java.util.Date;
 import java.util.Scanner;
@@ -18,11 +17,17 @@ public class ConsoleUI {
 
     private static final Pattern REGEXP = Pattern.compile("([om])([a-z])([0-9])");
 
-    private ScoreService scoreService = new ScoreServiceFile();
+    private ScoreService scoreService;
+//    private ScoreService scoreService = new ScoreServiceFile();
 //    private ScoreService scoreService = new ScoreServiceJdbc();
 
     public ConsoleUI(MineField field) {
         this.field = field;
+    }
+
+    @Autowired
+    public void setScoreService(ScoreService scoreService) {
+        this.scoreService = scoreService;
     }
 
     public void play() {

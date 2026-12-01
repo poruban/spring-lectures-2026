@@ -1,0 +1,32 @@
+package sk.tuke.gamestudio;
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.Bean;
+import sk.tuke.gamestudio.game.mines.consoleui.ConsoleUI;
+import sk.tuke.gamestudio.game.mines.core.MineField;
+import sk.tuke.gamestudio.service.ScoreService;
+import sk.tuke.gamestudio.service.ScoreServiceFile;
+
+@SpringBootApplication
+public class SpringClient {
+    public static void main(String[] args) {
+        SpringApplication.run(SpringClient.class);
+    }
+
+    @Bean
+    public CommandLineRunner commandLineRunner(ConsoleUI ui) {
+        return (args) -> ui.play();
+    }
+
+    @Bean
+    public MineField mineField() {return new MineField(8, 9, 1);}
+
+    @Bean
+    public ConsoleUI consoleUI(MineField mineField) {return new ConsoleUI(mineField);}
+
+    @Bean
+    public ScoreService scoreService() {return new ScoreServiceFile();}
+}
