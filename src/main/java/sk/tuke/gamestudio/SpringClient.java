@@ -35,15 +35,16 @@ public class SpringClient {
         return new ConsoleUI(mineField);
     }
 
-    @Bean
+//    @Bean
     public ReplayConsoleUI replayConsoleUI(GamePlayService gamePlayService) {
         return new ReplayConsoleUI(gamePlayService.findLast());
     }
 
     @Bean
     public ScoreService scoreService() {
-        return new ScoreServiceJpaRepository();
+        return new ScoreServiceJdbc();
     }
+//    public ScoreService scoreService() {return new ScoreServiceJpaRepository();}
 //    public ScoreService scoreService() {return new ScoreServiceJpa();}
 //    public ScoreService scoreService() {return new ScoreServiceFile();}
 
