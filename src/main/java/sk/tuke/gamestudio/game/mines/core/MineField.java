@@ -3,8 +3,10 @@ package sk.tuke.gamestudio.game.mines.core;
 import lombok.Getter;
 import sk.tuke.gamestudio.entity.mines.CommandType;
 import sk.tuke.gamestudio.entity.mines.GamePlay;
+import sk.tuke.gamestudio.entity.mines.MineCoordinate;
 
 import java.util.Random;
+import java.util.Set;
 
 public class MineField {
     @Getter
@@ -43,6 +45,15 @@ public class MineField {
         startTime = System.currentTimeMillis();
     }
 
+    public MineField(GamePlay gamePlay) {
+        this.rowCount = gamePlay.getRowCount();
+        this.columnCount = gamePlay.getColumnCount();
+        this.mineCount = gamePlay.getMineCoordinates().size();
+        tiles = new Tile[rowCount][columnCount];
+
+        regenerate(gamePlay.getMineCoordinates());
+    }
+
     public Tile getTile(int row, int column) {
         return tileExists(row, column) ? tiles[row][column] : null;
     }
@@ -53,6 +64,11 @@ public class MineField {
 
     private void generate() {
         generateMines();
+        fillWithClues();
+    }
+
+    private void regenerate(Set<MineCoordinate> mineCoordinates) {
+        regenerateMines(mineCoordinates);
         fillWithClues();
     }
 
@@ -80,6 +96,11 @@ public class MineField {
                 }
             }
         }
+    }
+
+    private void regenerateMines(Set<MineCoordinate> mineCoordinates) {
+        for(var mineCoordinate : mineCoordinates)
+            tiles[mineCoordinate.getRow()][mineCoordinate.getColumn()] = new Mine();
     }
 
     private int countAdjacentMines(int row, int column) {

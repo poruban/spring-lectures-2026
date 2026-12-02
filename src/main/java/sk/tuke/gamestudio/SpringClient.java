@@ -5,8 +5,10 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Profile;
 import sk.tuke.gamestudio.game.mines.consoleui.ConsoleUI;
+import sk.tuke.gamestudio.game.mines.consoleui.ReplayConsoleUI;
 import sk.tuke.gamestudio.game.mines.core.MineField;
 import sk.tuke.gamestudio.service.*;
 
@@ -27,9 +29,15 @@ public class SpringClient {
         return new MineField(8, 9, 1);
     }
 
-    @Bean
+    @Bean // Comment this annotation if you would like to see replay
+    @Primary
     public ConsoleUI consoleUI(MineField mineField) {
         return new ConsoleUI(mineField);
+    }
+
+    @Bean
+    public ReplayConsoleUI replayConsoleUI(GamePlayService gamePlayService) {
+        return new ReplayConsoleUI(gamePlayService.findLast());
     }
 
     @Bean
