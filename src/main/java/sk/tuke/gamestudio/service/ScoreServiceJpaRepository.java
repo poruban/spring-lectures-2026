@@ -1,11 +1,13 @@
 package sk.tuke.gamestudio.service;
 
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import sk.tuke.gamestudio.entity.Score;
 import sk.tuke.gamestudio.repository.ScoreRepository;
 
 import java.util.List;
 
+@Transactional
 public class ScoreServiceJpaRepository implements ScoreService {
     @Autowired
     private ScoreRepository scoreRepository;
