@@ -2,7 +2,7 @@ package sk.tuke.gamestudio.service;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-import org.springframework.transaction.annotation.Transactional;
+import jakarta.transaction.Transactional;
 import sk.tuke.gamestudio.entity.Score;
 
 import java.util.List;

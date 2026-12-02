@@ -11,6 +11,7 @@ import sk.tuke.gamestudio.game.mines.core.MineField;
 import sk.tuke.gamestudio.service.ScoreService;
 import sk.tuke.gamestudio.service.ScoreServiceFile;
 import sk.tuke.gamestudio.service.ScoreServiceJpa;
+import sk.tuke.gamestudio.service.ScoreServiceJpaRepository;
 
 @SpringBootApplication
 public class SpringClient {
@@ -31,6 +32,7 @@ public class SpringClient {
     public ConsoleUI consoleUI(MineField mineField) {return new ConsoleUI(mineField);}
 
     @Bean
-    public ScoreService scoreService() {return new ScoreServiceJpa();}
+    public ScoreService scoreService() {return new ScoreServiceJpaRepository();}
+//    public ScoreService scoreService() {return new ScoreServiceJpa();}
 //    public ScoreService scoreService() {return new ScoreServiceFile();}
 }
