@@ -1,6 +1,8 @@
 package sk.tuke.gamestudio.game.mines.core;
 
 import lombok.Getter;
+import sk.tuke.gamestudio.entity.mines.CommandType;
+import sk.tuke.gamestudio.entity.mines.GamePlay;
 
 import java.util.Random;
 
@@ -23,6 +25,9 @@ public class MineField {
 
     private long startTime;
 
+    @Getter
+    private GamePlay gamePlay;
+
     public MineField(int rowCount, int columnCount, int mineCount) {
         if (rowCount * columnCount <= mineCount)
             throw new IllegalArgumentException("Invalid mine count, size of field is smaller than required");
@@ -31,6 +36,8 @@ public class MineField {
         this.columnCount = columnCount;
         this.mineCount = mineCount;
         tiles = new Tile[rowCount][columnCount];
+
+        gamePlay = new GamePlay(rowCount, columnCount);
 
         generate();
         startTime = System.currentTimeMillis();
@@ -58,6 +65,9 @@ public class MineField {
             if (tiles[row][column] == null) {
                 tiles[row][column] = new Mine();
                 minesPlaced++;
+
+                if (gamePlay != null)
+                    gamePlay.addMineCoordinate(row, column);
             }
         }
     }
@@ -116,6 +126,9 @@ public class MineField {
                 tile.setState(TileState.OPEN);
                 openCount++;
 
+                if (gamePlay != null)
+                    gamePlay.addCommand(CommandType.OPEN, row, column);
+
                 if (tile instanceof Mine) {
                     state = FieldState.FAILED;
                 } else {
@@ -142,10 +155,15 @@ public class MineField {
         var tile = getTile(row, column);
 
         if (tile != null && state == FieldState.PLAYING) {
-            if (tile.getState() == TileState.CLOSED)
+            if (tile.getState() == TileState.CLOSED) {
                 tile.setState(TileState.MARKED);
-            else if (tile.getState() == TileState.MARKED)
+                if (gamePlay != null)
+                    gamePlay.addCommand(CommandType.MARK, row, column);
+            } else if (tile.getState() == TileState.MARKED) {
                 tile.setState(TileState.CLOSED);
+                if (gamePlay != null)
+                    gamePlay.addCommand(CommandType.MARK, row, column);
+            }
         }
     }
 

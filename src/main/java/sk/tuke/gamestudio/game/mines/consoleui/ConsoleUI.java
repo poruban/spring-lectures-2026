@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import sk.tuke.gamestudio.entity.Score;
 import sk.tuke.gamestudio.game.mines.core.FieldState;
 import sk.tuke.gamestudio.game.mines.core.MineField;
+import sk.tuke.gamestudio.service.GamePlayService;
 import sk.tuke.gamestudio.service.ScoreService;
 
 import java.util.Date;
@@ -18,8 +19,8 @@ public class ConsoleUI {
     private static final Pattern REGEXP = Pattern.compile("([om])([a-z])([0-9])");
 
     private ScoreService scoreService;
-//    private ScoreService scoreService = new ScoreServiceFile();
-//    private ScoreService scoreService = new ScoreServiceJdbc();
+
+    private GamePlayService gamePlayService;
 
     public ConsoleUI(MineField field) {
         this.field = field;
@@ -30,7 +31,15 @@ public class ConsoleUI {
         this.scoreService = scoreService;
     }
 
+    @Autowired
+    public void setGamePlayService(GamePlayService gamePlayService) {
+        this.gamePlayService = gamePlayService;
+    }
+
     public void play() {
+        //gamePlayService.save(field.getGamePlay());
+//        System.out.println(gamePlayService.findLast());
+
         printScores();
 
         printField();
@@ -42,7 +51,10 @@ public class ConsoleUI {
 
         if (field.getState() == FieldState.SOLVED) {
             System.out.println("Game solved");
-            saveScore();
+            if (field.getGamePlay() != null) {
+                saveScore();
+                gamePlayService.save(field.getGamePlay());
+            }
         } else if (field.getState() == FieldState.FAILED) {
             System.out.println("Game over");
         }

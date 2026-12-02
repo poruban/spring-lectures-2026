@@ -8,10 +8,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Profile;
 import sk.tuke.gamestudio.game.mines.consoleui.ConsoleUI;
 import sk.tuke.gamestudio.game.mines.core.MineField;
-import sk.tuke.gamestudio.service.ScoreService;
-import sk.tuke.gamestudio.service.ScoreServiceFile;
-import sk.tuke.gamestudio.service.ScoreServiceJpa;
-import sk.tuke.gamestudio.service.ScoreServiceJpaRepository;
+import sk.tuke.gamestudio.service.*;
 
 @SpringBootApplication
 public class SpringClient {
@@ -26,13 +23,24 @@ public class SpringClient {
     }
 
     @Bean
-    public MineField mineField() {return new MineField(8, 9, 1);}
+    public MineField mineField() {
+        return new MineField(8, 9, 1);
+    }
 
     @Bean
-    public ConsoleUI consoleUI(MineField mineField) {return new ConsoleUI(mineField);}
+    public ConsoleUI consoleUI(MineField mineField) {
+        return new ConsoleUI(mineField);
+    }
 
     @Bean
-    public ScoreService scoreService() {return new ScoreServiceJpaRepository();}
+    public ScoreService scoreService() {
+        return new ScoreServiceJpaRepository();
+    }
 //    public ScoreService scoreService() {return new ScoreServiceJpa();}
 //    public ScoreService scoreService() {return new ScoreServiceFile();}
+
+    @Bean
+    public GamePlayService gamePlayService() {
+        return new GamePlayServiceJpa();
+    }
 }
