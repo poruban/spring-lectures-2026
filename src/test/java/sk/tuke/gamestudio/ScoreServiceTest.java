@@ -1,17 +1,21 @@
 package sk.tuke.gamestudio;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import sk.tuke.gamestudio.entity.Score;
 import sk.tuke.gamestudio.service.ScoreService;
-import sk.tuke.gamestudio.service.ScoreServiceFile;
-//import sk.tuke.gamestudio.service.ScoreServiceJdbc;
 
 import java.util.Date;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@SpringBootTest
+//@ActiveProfiles("test")
 class ScoreServiceTest {
-    private ScoreService scoreService = new ScoreServiceFile();
+    @Autowired
+    private ScoreService scoreService;
 
     @Test
     void addScore() {
@@ -33,7 +37,9 @@ class ScoreServiceTest {
         scoreService.addScore(new Score("mara", "mines", 200, new Date()));
         scoreService.addScore(new Score("jano", "mines", 200, new Date()));
         scoreService.addScore(new Score("zuza", "mines", 50, new Date()));
+
         var scores = scoreService.getTopScores("mines");
+
         assertEquals(4, scores.size());
         var score = scores.get(0);
 //        assertEquals("jano", score.getPlayer());

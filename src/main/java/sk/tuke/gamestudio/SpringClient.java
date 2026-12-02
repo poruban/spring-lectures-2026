@@ -5,6 +5,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Profile;
 import sk.tuke.gamestudio.game.mines.consoleui.ConsoleUI;
 import sk.tuke.gamestudio.game.mines.core.MineField;
 import sk.tuke.gamestudio.service.ScoreService;
@@ -17,6 +18,7 @@ public class SpringClient {
     }
 
     @Bean
+    @Profile("prod")
     public CommandLineRunner commandLineRunner(ConsoleUI ui) {
         return (args) -> ui.play();
     }
