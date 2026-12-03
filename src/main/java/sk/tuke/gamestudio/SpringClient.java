@@ -3,7 +3,6 @@ package sk.tuke.gamestudio;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
-import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Profile;
@@ -20,8 +19,13 @@ public class SpringClient {
 
     @Bean
     @Profile("prod")
+//    public CommandLineRunner commandLineRunner(ConsoleUI ui) {
+//        return (args) -> ui.play();
+//    }
     public CommandLineRunner commandLineRunner(ConsoleUI ui) {
-        return (args) -> ui.play();
+        return (args) -> {
+            System.out.println(gameService().findByGenre("table"));
+        };
     }
 
     @Bean
@@ -29,13 +33,13 @@ public class SpringClient {
         return new MineField(8, 9, 1);
     }
 
-    @Bean // Comment this annotation if you would like to see replay
+//    @Bean // Comment this annotation if you would like to see replay
     @Primary
     public ConsoleUI consoleUI(MineField mineField) {
         return new ConsoleUI(mineField);
     }
 
-//    @Bean
+    @Bean
     public ReplayConsoleUI replayConsoleUI(GamePlayService gamePlayService) {
         return new ReplayConsoleUI(gamePlayService.findLast());
     }
@@ -51,5 +55,10 @@ public class SpringClient {
     @Bean
     public GamePlayService gamePlayService() {
         return new GamePlayServiceJpa();
+    }
+
+    @Bean
+    public GameService gameService() {
+        return new GameServiceJdbcRepository();
     }
 }
