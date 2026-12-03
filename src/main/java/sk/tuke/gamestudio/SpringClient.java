@@ -25,7 +25,9 @@ public class SpringClient {
     public CommandLineRunner commandLineRunner(ConsoleUI ui) {
         return (args) -> {
 //            System.out.println(gameService().findByGenre("table"));
-            System.out.println(gameService().selectScoreGenre());
+//            System.out.println(gameService().selectScoreGenre());
+//            System.out.println(gameService().selectGameStats());
+            System.out.println(gameService().selectGameStats("table"));
         };
     }
 
