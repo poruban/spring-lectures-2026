@@ -2,7 +2,9 @@ package sk.tuke.gamestudio;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
+import org.springframework.boot.WebApplicationType;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Profile;
@@ -14,7 +16,8 @@ import sk.tuke.gamestudio.service.*;
 @SpringBootApplication
 public class SpringClient {
     public static void main(String[] args) {
-        SpringApplication.run(SpringClient.class);
+        new SpringApplicationBuilder(SpringClient.class).web(WebApplicationType.NONE).run(args);
+        //SpringApplication.run(SpringClient.class);
     }
 
     @Bean
@@ -22,12 +25,13 @@ public class SpringClient {
 //    public CommandLineRunner commandLineRunner(ConsoleUI ui) {
 //        return (args) -> ui.play();
 //    }
+
     public CommandLineRunner commandLineRunner(ConsoleUI ui) {
         return (args) -> {
 //            System.out.println(gameService().findByGenre("table"));
 //            System.out.println(gameService().selectScoreGenre());
 //            System.out.println(gameService().selectGameStats());
-            System.out.println(gameService().selectGameStats("table"));
+//            System.out.println(gameService().selectGameStats("table"));
         };
     }
 
