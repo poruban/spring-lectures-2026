@@ -1,0 +1,26 @@
+package sk.tuke.gamestudio.server.restservice;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import sk.tuke.gamestudio.entity.Score;
+import sk.tuke.gamestudio.service.ScoreService;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/score")
+public class ScoreServiceRest {
+    @Autowired
+    private ScoreService scoreService;
+
+    @PostMapping
+    public void addScore(@RequestBody Score score) {
+        scoreService.addScore(score);
+    }
+
+    @GetMapping("/{game}")
+    //http://localhost:8080/score/mines
+    public List<Score> getTopScores(@PathVariable String game) {
+        return scoreService.getTopScores(game);
+    }
+}
