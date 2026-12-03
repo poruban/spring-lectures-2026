@@ -28,13 +28,13 @@ public class SpringClient {
 
 //    public CommandLineRunner commandLineRunner(ConsoleUI ui) {
 //        return (args) -> {
-////            System.out.println(gameService().findByGenre("table"));
-////            System.out.println(gameService().selectScoreGenre());
-////            System.out.println(gameService().selectGameStats());
-////            System.out.println(gameService().selectGameStats("table"));
+
+    /// /            System.out.println(gameService().findByGenre("table"));
+    /// /            System.out.println(gameService().selectScoreGenre());
+    /// /            System.out.println(gameService().selectGameStats());
+    /// /            System.out.println(gameService().selectGameStats("table"));
 //        };
 //    }
-
     @Bean
     public MineField mineField() {
         return new MineField(8, 9, 1);
@@ -46,7 +46,7 @@ public class SpringClient {
         return new ConsoleUI(mineField);
     }
 
-//    @Bean
+    //    @Bean
     public ReplayConsoleUI replayConsoleUI(GamePlayService gamePlayService) {
         return new ReplayConsoleUI(gamePlayService.findLast());
     }
@@ -75,5 +75,10 @@ public class SpringClient {
     @Bean
     public RestTemplate restTemplate() {
         return new RestTemplate();
+    }
+
+    @Bean
+    public RatingService ratingService() {
+        return new RatingServiceJpa();
     }
 }
