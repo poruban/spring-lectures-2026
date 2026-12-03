@@ -8,7 +8,7 @@ import sk.tuke.gamestudio.service.ScoreService;
 import java.util.List;
 
 @RestController
-@RequestMapping("/score")
+@RequestMapping("/api/score")
 public class ScoreServiceRest {
     @Autowired
     private ScoreService scoreService;
